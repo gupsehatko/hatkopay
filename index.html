@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hatkopay — ATM Software Solutions for Financial Institutions</title>
+<meta name="description" content="End-to-end ATM software solutions for financial institutions. ATM Suite, ATM Cloud, ATM QRCode Engine, ATM TTS Engine, ATM File Distribution.">
+<link rel="alternate" hreflang="tr" href="/tr/index.html">
+<link rel="alternate" hreflang="en" href="/en/index.html">
+<link rel="alternate" hreflang="x-default" href="/en/index.html">
+<script>
+  // Smart language redirect — checks browser locale + timezone for Turkish detection
+  (function() {
+    function detectLanguage() {
+      try {
+        // Method 1: Browser language settings
+        var langs = navigator.languages || [navigator.language || navigator.userLanguage || ''];
+        for (var i = 0; i < langs.length; i++) {
+          if (langs[i] && langs[i].toLowerCase().indexOf('tr') === 0) {
+            return 'tr';
+          }
+        }
+        // Method 2: Timezone (Turkey)
+        var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        if (tz === 'Europe/Istanbul' || tz === 'Asia/Istanbul' || tz === 'Turkey') {
+          return 'tr';
+        }
+      } catch (e) {
+        // If detection fails, default to English
+      }
+      return 'en';
+    }
+
+    var target = detectLanguage() === 'tr' ? 'tr/index.html' : 'en/index.html';
+    window.location.replace(target);
+  })();
+</script>
+<noscript>
+  <meta http-equiv="refresh" content="0; url=en/index.html">
+</noscript>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #fafbfc;
+    color: #243746;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .loader { padding: 2rem; }
+  .loader p { font-size: 0.95rem; color: #4a637a; margin: 0.5rem 0; }
+  .loader a { color: #3CB4A0; text-decoration: none; font-weight: 600; }
+  .loader a:hover { text-decoration: underline; }
+  .brand { font-size: 1.2rem; font-weight: 700; color: #243746; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+  <div class="loader">
+    <div class="brand">Hatkopay</div>
+    <p>Redirecting… / Yönlendiriliyor…</p>
+    <p>
+      <a href="en/index.html">Continue in English</a> &nbsp;·&nbsp;
+      <a href="tr/index.html">Türkçe devam et</a>
+    </p>
+  </div>
+</body>
+</html>

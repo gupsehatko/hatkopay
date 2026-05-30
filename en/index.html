@@ -1,0 +1,3147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hatkopay — ATM Software Solutions for Financial Institutions</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/favicons/apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="/en/">
+<link rel="alternate" hreflang="tr" href="/tr/">
+<link rel="alternate" hreflang="x-default" href="/en/">
+<link rel="canonical" href="/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --slate-deep: #1a2735;
+    --slate: #243746;
+    --slate-mid: #344a5e;
+    --slate-light: #4a637a;
+    --slate-soft: #6b8195;
+    --teal: #3CB4A0;
+    --teal-light: #5fc9b8;
+    --teal-soft: #e8f6f3;
+    --bg: #fafbfc;
+    --bg-warm: #f4f6f8;
+    --white: #ffffff;
+    --gray-100: #eef1f4;
+    --gray-200: #d8dee5;
+    --gray-300: #b4bdc8;
+    --gray-500: #6c7a8b;
+    --gray-700: #3a4754;
+    --gray-900: #1a2735;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'Manrope', -apple-system, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--slate-deep);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* === NAVIGATION === */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 2.5rem;
+    background: rgba(250, 251, 252, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(36, 55, 70, 0.06);
+    transition: all 0.3s ease;
+  }
+  .nav-container { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+  .logo { display: flex; align-items: center; text-decoration: none; }
+  .logo-img { height: 38px; width: auto; display: block; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+  .nav-links a {
+    color: var(--slate);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta {
+    padding: 0.7rem 1.4rem;
+    background: var(--slate);
+    color: var(--white) !important;
+    border-radius: 100px;
+    font-weight: 500;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover { background: var(--slate-deep); transform: translateY(-1px); }
+
+  /* Language switcher */
+  .nav-lang { display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; letter-spacing: 0.05em; }
+  .nav-lang a { font-weight: 600; color: var(--slate-light); padding: 0.2rem 0; }
+  .nav-lang a.active { color: var(--slate); }
+  .nav-lang a:hover { color: var(--teal); }
+  .nav-lang span { color: var(--gray-200, #e5e7eb); font-weight: 300; }
+
+  /* === HERO === */
+  .hero {
+    min-height: 100vh;
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 7rem 2.5rem 4rem;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(36, 55, 70, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(36, 55, 70, 0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 20%; right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(60, 180, 160, 0.08) 0%, transparent 60%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 1rem;
+    background: var(--teal-soft);
+    color: var(--teal);
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.1s forwards;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--teal);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.4); }
+  }
+  .hero h1 {
+    font-family: var(--sans);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    color: var(--slate);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero h1 em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--teal);
+    letter-spacing: -0.02em;
+  }
+  .hero p {
+    font-size: 1.18rem;
+    color: var(--slate-light);
+    line-height: 1.7;
+    max-width: 540px;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+  .btn-primary, .btn-ghost {
+    padding: 1rem 1.75rem;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 100px;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--slate); color: var(--white); }
+  .btn-primary:hover {
+    background: var(--slate-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -8px rgba(36, 55, 70, 0.4);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--slate);
+    border: 1.5px solid var(--gray-200);
+  }
+  .btn-ghost:hover {
+    border-color: var(--slate);
+    background: var(--slate);
+    color: var(--white);
+  }
+
+  .hero-visual {
+    position: relative;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.4s forwards;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: minmax(140px, auto);
+    gap: 1rem;
+    align-content: center;
+  }
+  .visual-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 1.15rem 1.25rem;
+    box-shadow: 0 18px 40px -18px rgba(36, 55, 70, 0.18);
+    border: 1px solid var(--gray-100);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 140px;
+  }
+  .visual-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 28px 50px -20px rgba(36, 55, 70, 0.25);
+  }
+  /* Float animations — different timings for organic feel */
+  .visual-card-1 { animation: float1 6s ease-in-out infinite; }
+  .visual-card-2 { animation: float2 7s ease-in-out infinite; }
+  .visual-card-3 { animation: float3 8s ease-in-out infinite; background: var(--slate); color: var(--white); border-color: var(--slate); }
+  .visual-card-4 { animation: float1 7.5s ease-in-out infinite 0.5s; background: var(--slate); color: var(--white); border-color: var(--slate); }
+  .visual-card-5 { animation: float2 6.5s ease-in-out infinite 1s; }
+  .visual-card-6 { animation: float3 7s ease-in-out infinite 0.3s; grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.5rem); }
+  @keyframes float1 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes float2 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+  @keyframes float3 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-4px, -6px); } }
+  
+  .vc-label { font-size: 1.05rem; letter-spacing: -0.01em; font-weight: 700; color: var(--slate); margin-bottom: 0.35rem; }
+  .visual-card-3 .vc-label,
+  .visual-card-4 .vc-label { color: var(--white); }
+  .vc-value { font-family: var(--serif); font-size: 1.55rem; font-style: italic; color: var(--teal); line-height: 1.1; margin-bottom: 0.3rem; }
+  .visual-card-3 .vc-value,
+  .visual-card-4 .vc-value { color: var(--teal-light); }
+  .vc-sub { font-size: 0.75rem; color: var(--gray-500); display: flex; align-items: center; gap: 0.35rem; line-height: 1.3; }
+  .visual-card-3 .vc-sub,
+  .visual-card-4 .vc-sub { color: var(--teal-light); }
+  .vc-bars { display: flex; gap: 3px; align-items: end; height: 26px; margin-top: 0.6rem; }
+  .vc-bars span { flex: 1; background: var(--teal); border-radius: 2px; opacity: 0.85; }
+  .visual-card-3 .vc-bars span,
+  .visual-card-4 .vc-bars span { background: var(--teal-light); }
+  .vc-tags { display: flex; gap: 0.3rem; margin-top: 0.6rem; flex-wrap: wrap; }
+  .vc-tag { font-size: 0.62rem; padding: 0.2rem 0.5rem; background: #f4f6f8; border-radius: 100px; color: #6c7a8b; font-weight: 500; }
+  .vc-tag.accent { background: #e8f6f3; color: #3CB4A0; font-weight: 600; }
+  .visual-card-3 .vc-tag,
+  .visual-card-4 .vc-tag { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); }
+  .visual-card-3 .vc-tag.accent,
+  .visual-card-4 .vc-tag.accent { background: rgba(60, 180, 160, 0.2); color: var(--teal-light); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  /* === TRUST BAR === */
+  .trust-bar {
+    background: var(--slate);
+    padding: 1.75rem 0;
+    overflow: hidden;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .marquee { display: flex; gap: 4rem; white-space: nowrap; animation: scroll 30s linear infinite; }
+  .marquee span {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    display: inline-flex;
+    align-items: center;
+    gap: 4rem;
+  }
+  .marquee span::after { content: '✦'; color: var(--teal); margin-left: 4rem; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* === SECTION BASE === */
+  section { padding: 7rem 2.5rem; position: relative; }
+  .container { max-width: 1400px; margin: 0 auto; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--teal);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+  .eyebrow::before { content: ''; width: 28px; height: 1.5px; background: var(--teal); }
+  .section-title {
+    font-family: var(--sans);
+    font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.25rem;
+    color: var(--slate);
+  }
+  .section-title em { font-family: var(--serif); font-style: italic; color: var(--teal); font-weight: 400; }
+  .section-sub { font-size: 1.1rem; color: var(--slate-light); max-width: 660px; line-height: 1.7; }
+
+  /* === EXPERTISE STRIP === */
+  .expertise { background: var(--bg); padding: 6rem 2.5rem 4rem; }
+  .expertise-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; max-width: 1400px; margin: 0 auto; }
+  .expertise-card { padding: 2rem 0; border-top: 2px solid var(--slate); }
+  .expertise-card .num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--teal);
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+  }
+  .expertise-card h4 { font-size: 1.15rem; font-weight: 700; color: var(--slate); margin-bottom: 0.75rem; letter-spacing: -0.01em; }
+  .expertise-card p { font-size: 0.92rem; color: var(--slate-light); line-height: 1.6; }
+
+  /* === PRODUCTS — INTERACTIVE TAB SHOWCASE === */
+  .products { background: var(--bg-warm); }
+  .products-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 4.5rem;
+    align-items: end;
+  }
+  .products-header .section-sub { margin-bottom: 0; }
+
+  /* Product tab navigation */
+  .product-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--gray-200);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .product-tabs::-webkit-scrollbar { display: none; }
+  
+  .product-tab {
+    background: transparent;
+    border: none;
+    padding: 1.5rem 0;
+    margin-right: 2.5rem;
+    cursor: pointer;
+    font-family: var(--sans);
+    color: var(--slate-soft);
+    text-align: left;
+    transition: color 0.3s;
+    position: relative;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .product-tab:hover { color: var(--slate); }
+  .product-tab.active { color: var(--slate); }
+  .product-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--teal);
+  }
+  .product-tab-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--teal);
+    display: block;
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.05em;
+  }
+  .product-tab-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  /* === Mobile dropdown for product tabs === */
+  .product-tabs-mobile { display: none; }
+  .product-tabs-mobile-trigger {
+    width: 100%;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    font-family: var(--sans);
+    text-align: left;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .product-tabs-mobile-trigger:hover,
+  .product-tabs-mobile.open .product-tabs-mobile-trigger {
+    border-color: var(--teal);
+    box-shadow: 0 4px 16px -8px rgba(60, 180, 160, 0.25);
+  }
+  .product-tabs-mobile-trigger .ptm-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--teal);
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+  .product-tabs-mobile-trigger .ptm-name {
+    flex: 1;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--slate);
+    letter-spacing: -0.01em;
+  }
+  .product-tabs-mobile-trigger .ptm-arrow {
+    color: var(--slate-light);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .product-tabs-mobile.open .ptm-arrow {
+    transform: rotate(180deg);
+    color: var(--teal);
+  }
+  .product-tabs-mobile-menu {
+    display: none;
+    margin-top: 0.4rem;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px -12px rgba(36, 55, 70, 0.15);
+  }
+  .product-tabs-mobile.open .product-tabs-mobile-menu { display: block; }
+  .ptm-option {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--gray-100, #f3f4f6);
+    padding: 0.95rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    font-family: var(--sans);
+    text-align: left;
+    transition: background 0.15s;
+  }
+  .ptm-option:last-child { border-bottom: none; }
+  .ptm-option:hover { background: var(--bg-warm); }
+  .ptm-option.active { background: var(--teal-soft); }
+  .ptm-option .ptm-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--teal);
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+  .ptm-option .ptm-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--slate);
+    letter-spacing: -0.01em;
+  }
+  .ptm-option.active .ptm-name { color: var(--teal); }
+
+  /* Product showcase panel */
+  .product-panels { position: relative; min-height: 540px; }
+  
+  .product-panel {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: stretch;
+    animation: panelIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .product-panel.active { display: grid; }
+  
+  @keyframes panelIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel-content {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 3rem;
+    border: 1px solid var(--gray-100);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .panel-tagline {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--teal);
+    margin-bottom: 1rem;
+  }
+  .panel-content h3 {
+    font-family: var(--sans);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--slate);
+    letter-spacing: -0.025em;
+    margin-bottom: 1.25rem;
+    line-height: 1.1;
+  }
+  .panel-desc {
+    font-size: 1rem;
+    color: var(--slate-light);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+  .panel-desc strong { color: var(--slate); font-weight: 600; }
+
+  .panel-features {
+    list-style: none;
+    margin-bottom: 2rem;
+  }
+  .panel-features li {
+    padding: 0.75rem 0;
+    color: var(--slate);
+    font-size: 0.95rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    border-bottom: 1px solid var(--gray-100);
+    line-height: 1.5;
+  }
+  .panel-features li:last-child { border-bottom: none; }
+  .panel-features li svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--teal);
+  }
+  .panel-features li strong { color: var(--slate); font-weight: 600; }
+
+  .panel-meta {
+    margin-top: auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--gray-100);
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .panel-meta-tag {
+    font-size: 0.72rem;
+    color: var(--slate-light);
+    padding: 0.35rem 0.8rem;
+    background: var(--bg-warm);
+    border-radius: 100px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  /* Visual side of panel — now with product imagery */
+  .panel-visual {
+    background: var(--slate);
+    border-radius: 24px;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 540px;
+  }
+  
+  /* Image area — top of panel */
+  .panel-image {
+    position: relative;
+    height: 60%;
+    min-height: 320px;
+    overflow: hidden;
+    background: var(--slate-deep);
+  }
+  .panel-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  /* For diagrams/screenshots that must show in full — fit instead of crop */
+  .panel-image.is-diagram {
+    background: #fff;
+  }
+  .panel-image.is-diagram img {
+    object-fit: contain;
+    padding: 1.5rem;
+    box-sizing: border-box;
+  }
+  .panel-image.is-diagram::after {
+    /* Soften the bottom gradient since the bg is now white */
+    background: linear-gradient(180deg, rgba(36, 55, 70, 0) 70%, rgba(36, 55, 70, 0.4) 100%);
+  }
+  .product-panel.active .panel-image img {
+    animation: imageZoom 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes imageZoom {
+    from { transform: scale(1.08); opacity: 0.7; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .panel-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(36, 55, 70, 0) 50%, rgba(36, 55, 70, 0.95) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Placeholder shown when image is missing or not yet uploaded */
+  .panel-image-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background:
+      linear-gradient(135deg, var(--slate-deep) 0%, var(--slate) 100%);
+    color: rgba(255, 255, 255, 0.4);
+    text-align: center;
+    padding: 2rem;
+    z-index: 0;
+  }
+  .panel-image-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(60, 180, 160, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(60, 180, 160, 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+  .panel-image-placeholder svg {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 1rem;
+    color: rgba(60, 180, 160, 0.5);
+    position: relative;
+    z-index: 2;
+  }
+  .panel-image-placeholder .ph-title {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 0.4rem;
+    position: relative;
+    z-index: 2;
+  }
+  .panel-image-placeholder .ph-filename {
+    font-family: 'Monaco', 'Consolas', monospace;
+    font-size: 0.78rem;
+    color: var(--teal-light);
+    background: rgba(60, 180, 160, 0.1);
+    padding: 0.4rem 0.85rem;
+    border-radius: 4px;
+    border: 1px dashed rgba(60, 180, 160, 0.3);
+    letter-spacing: 0.02em;
+    position: relative;
+    z-index: 2;
+  }
+  /* When real image loads, hide placeholder */
+  .panel-image img:not([src=""]) ~ .panel-image-placeholder { display: none; }
+  /* When img fails to load, the placeholder stays visible because img becomes invisible */
+  .panel-image img {
+    position: relative;
+    z-index: 2;
+  }
+  .panel-image img.has-error {
+    display: none;
+  }
+  
+  .visual-header {
+    position: absolute;
+    top: 1.75rem;
+    left: 1.75rem;
+    right: 1.75rem;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .visual-product-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--white);
+    opacity: 0.95;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .visual-status {
+    background: rgba(60, 180, 160, 0.25);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(60, 180, 160, 0.4);
+    padding: 0.4rem 0.85rem;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    color: var(--white);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .visual-status::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--teal-light);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  /* Content area below image */
+  .visual-content {
+    padding: 2rem 2rem 2rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+  }
+  .visual-content::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(60, 180, 160, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(60, 180, 160, 0.05) 1px, transparent 1px);
+    background-size: 30px 30px;
+    pointer-events: none;
+  }
+ .visual-quote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.4rem;
+    line-height: 1.3;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 2;
+  }
+  .visual-quote::before {
+    content: '"';
+    color: var(--teal-light);
+    margin-right: 0.2rem;
+  }
+  .visual-quote::after {
+    content: '"';
+    color: var(--teal-light);
+    margin-left: 0.2rem;
+  }
+
+  .visual-stats {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .v-stat-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+  }
+  .v-stat-value {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.45rem;
+    color: var(--teal-light);
+    line-height: 1;
+  }
+
+  /* === ATM Cloud Value Prop Cards (Host vs Tenant) === */
+  .cloud-prop-visual {
+    padding: 1.5rem;
+    gap: 1rem;
+    justify-content: center;
+  }
+  .cloud-prop-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 0 1 auto;
+    justify-content: center;
+  }
+  .cloud-prop-card {
+    background: var(--white);
+    color: var(--slate);
+    border-radius: 16px;
+    padding: 1.5rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .cloud-prop-card.dark {
+    background: var(--slate-deep, #1a2735);
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .cloud-prop-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--teal-soft);
+    color: var(--teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.7rem;
+  }
+  .cloud-prop-card.dark .cloud-prop-icon {
+    background: rgba(95, 201, 184, 0.15);
+    color: var(--teal-light);
+  }
+  .cloud-prop-tag {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.78rem;
+    color: var(--teal);
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.02em;
+  }
+  .cloud-prop-card.dark .cloud-prop-tag { color: var(--teal-light); }
+  .cloud-prop-card h4 {
+    font-family: var(--sans);
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.7rem;
+  }
+  .cloud-prop-card h4 em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 500;
+    color: var(--teal);
+  }
+  .cloud-prop-card.dark h4 em { color: var(--teal-light); }
+  .cloud-prop-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .cloud-prop-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+  .cloud-prop-list li svg {
+    color: var(--teal);
+    flex-shrink: 0;
+    margin-top: 0.18rem;
+  }
+  .cloud-prop-card.dark .cloud-prop-list li svg { color: var(--teal-light); }
+  .cloud-prop-list strong { font-weight: 600; }
+
+  /* Legacy classes kept for fallback (not used now) */
+  .visual-icon-wrapper { display: none; }
+  .visual-icon-large {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(60, 180, 160, 0.08);
+    border: 1px solid rgba(60, 180, 160, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--teal-light);
+    position: relative;
+  }
+  .visual-icon-large::before,
+  .visual-icon-large::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(60, 180, 160, 0.15);
+  }
+  .visual-icon-large::before {
+    inset: -20px;
+    animation: ringRotate 30s linear infinite;
+  }
+  .visual-icon-large::after {
+    inset: -40px;
+    animation: ringRotate 50s linear infinite reverse;
+    border-style: dashed;
+  }
+  @keyframes ringRotate { to { transform: rotate(360deg); } }
+
+  /* === CAPABILITIES STRIP === */
+  .capabilities {
+    margin-top: 5rem;
+    padding: 3.5rem;
+    background: var(--slate);
+    border-radius: 32px;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .capabilities::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -20%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(60, 180, 160, 0.15) 0%, transparent 60%);
+    border-radius: 50%;
+  }
+  .cap-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .capabilities h3 {
+    font-family: var(--sans);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .capabilities h3 em { font-family: var(--serif); font-style: italic; color: var(--teal-light); font-weight: 400; }
+  .capabilities p { color: rgba(255,255,255,0.7); font-size: 1rem; line-height: 1.6; }
+  .cap-icons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .cap-item { text-align: center; }
+  .cap-circle {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(60, 180, 160, 0.3);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 0.75rem;
+    color: var(--teal-light);
+    transition: all 0.3s;
+  }
+  .cap-item:hover .cap-circle { background: var(--teal); color: var(--white); transform: translateY(-4px); }
+  .cap-item span {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+    line-height: 1.3;
+    display: block;
+  }
+
+  /* === INCLUSION SECTION === */
+  .inclusion {
+    background: var(--slate);
+    color: var(--white);
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .inclusion-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    min-height: 480px;
+  }
+  .inclusion-image {
+    position: relative;
+    overflow: hidden;
+    background: var(--slate-deep);
+  }
+  .inclusion-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+  .inclusion-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(36, 55, 70, 0) 60%, rgba(36, 55, 70, 0.95) 100%);
+    pointer-events: none;
+  }
+  .inclusion-content {
+    padding: 5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+  .inclusion-content::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(60, 180, 160, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(60, 180, 160, 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  .inclusion-content > * { position: relative; z-index: 2; }
+  .inclusion-content .eyebrow { color: var(--teal-light); }
+  .inclusion-content .eyebrow::before { background: var(--teal-light); }
+  .inclusion-content h2 {
+    font-family: var(--sans);
+    font-size: clamp(2rem, 3.6vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+  .inclusion-content h2 em {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--teal-light);
+    font-weight: 400;
+  }
+  .inclusion-content p {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+  .inclusion-content p strong { color: var(--white); font-weight: 600; }
+  .inclusion-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .inclusion-pillar h4 {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--teal-light);
+    font-weight: 400;
+    margin-bottom: 0.4rem;
+  }
+  .inclusion-pillar p {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.5;
+    margin-bottom: 0;
+  }
+
+  /* === ABOUT === */
+  .about { background: var(--slate); color: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr; gap: 5rem; align-items: start; max-width: 820px; margin: 0 auto; }
+  .about-content h2 { margin-bottom: 1.5rem; color: var(--white); }
+  .about-content h2 em { color: var(--teal-light); }
+  .about-content .eyebrow { color: var(--teal-light); }
+  .about-content .eyebrow::before { background: var(--teal-light); }
+  .about-text { font-size: 1.05rem; color: rgba(255,255,255,0.75); line-height: 1.8; margin-bottom: 1.5rem; }
+  .about-text strong { color: var(--white); font-weight: 600; }
+
+  /* === CONTACT === */
+  .contact { background: var(--slate); color: var(--white); overflow: hidden; position: relative; }
+  .contact::before {
+    content: '';
+    position: absolute;
+    top: -30%; left: -10%;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(60, 180, 160, 0.08) 0%, transparent 60%);
+    border-radius: 50%;
+  }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; position: relative; z-index: 2; }
+  .contact h2 { color: var(--white); }
+  .contact h2 em { color: var(--teal-light); }
+  .contact .section-sub { color: rgba(255, 255, 255, 0.65); }
+  .contact-info { display: flex; flex-direction: column; gap: 1.75rem; margin-top: 3rem; }
+  .contact-row { display: flex; gap: 1.25rem; padding-bottom: 1.75rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .contact-row:last-child { border-bottom: none; }
+  .contact-icon {
+    width: 44px; height: 44px;
+    background: rgba(60, 180, 160, 0.1);
+    border: 1px solid rgba(60, 180, 160, 0.25);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--teal-light);
+    flex-shrink: 0;
+  }
+  .contact-row .label {
+    font-size: 0.74rem;
+    color: var(--teal-light);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+  .contact-row .value { font-size: 1rem; color: var(--white); line-height: 1.55; font-weight: 400; }
+  .contact-row .value a { color: var(--white); text-decoration: none; transition: color 0.3s; }
+  .contact-row .value a:hover { color: var(--teal-light); }
+  .contact-form {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    padding: 2.75rem;
+    border-radius: 20px;
+  }
+  .form-group { margin-bottom: 1.5rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--teal-light);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 0.55rem;
+  }
+  .form-group input, .form-group textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    padding: 0.75rem 0;
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 1rem;
+    transition: border-color 0.3s;
+  }
+  .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--teal); }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .form-submit {
+    width: 100%;
+    padding: 1.1rem;
+    background: var(--teal);
+    color: var(--white);
+    border: none;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 1rem;
+    letter-spacing: 0.02em;
+  }
+  .form-submit:hover {
+    background: var(--teal-light);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -8px rgba(60, 180, 160, 0.4);
+  }
+  .form-submit:disabled {
+    background: var(--slate-light);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+  .form-status {
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    display: none;
+  }
+  .form-status.show { display: block; }
+  .form-status.success {
+    background: rgba(60, 180, 160, 0.12);
+    color: var(--teal-light);
+    border: 1px solid rgba(60, 180, 160, 0.25);
+  }
+  .form-status.error {
+    background: rgba(220, 80, 80, 0.12);
+    color: #ff8a8a;
+    border: 1px solid rgba(220, 80, 80, 0.25);
+  }
+
+  /* === FOOTER === */
+  footer { background: var(--slate-deep); color: rgba(255,255,255,0.5); padding: 3.5rem 2.5rem 2rem; border-top: 1px solid rgba(60, 180, 160, 0.08); }
+  .footer-grid {
+    max-width: 1400px;
+    margin: 0 auto 2.5rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+  }
+  .footer-brand .footer-logo-img { height: 36px; width: auto; margin-bottom: 1rem; display: block; }
+  .footer-brand .footer-logo-img.needs-white {
+    filter: brightness(0) invert(1);
+  }
+  .footer-brand p { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 320px; }
+  .footer-col h5 {
+    font-size: 0.78rem;
+    color: var(--teal-light);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.65rem; }
+  .footer-col a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+  .footer-col a:hover { color: var(--teal-light); }
+  .footer-bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* === METRICS / NUMBERS SECTION === */
+  .metrics {
+    background: var(--white);
+    padding: 6rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .metrics::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gray-200) 20%, var(--gray-200) 80%, transparent);
+  }
+  .metrics-header { text-align: center; margin-bottom: 4rem; }
+  .metrics-header .section-title { margin-bottom: 1rem; }
+  .metrics-header .section-sub { margin: 0 auto; }
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    max-width: 1400px;
+    margin: 0 auto;
+    border: 1px solid var(--gray-100);
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--white);
+  }
+  .metric-cell {
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    border-right: 1px solid var(--gray-100);
+    transition: background 0.3s;
+  }
+  .metric-cell:last-child { border-right: none; }
+  .metric-cell:hover { background: var(--bg-warm); }
+  .metric-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 400;
+    color: var(--slate);
+    line-height: 1;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.02em;
+  }
+  .metric-num em {
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 0.55em;
+    color: var(--teal);
+    font-weight: 600;
+    margin-left: 0.1em;
+  }
+  .metric-label {
+    font-size: 0.8rem;
+    color: var(--slate-light);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+  }
+  .metric-label strong { color: var(--slate); font-weight: 600; }
+
+  /* === USE CASES === */
+  .usecases { background: var(--bg-warm); }
+  .uc-header { text-align: center; margin-bottom: 4rem; }
+  .uc-header .section-sub { margin: 0 auto; }
+  .uc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .uc-card {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: 20px;
+    padding: 2.25rem 2rem;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .uc-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--teal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .uc-card:hover {
+    transform: translateY(-6px);
+    border-color: transparent;
+    box-shadow: 0 28px 50px -22px rgba(36, 55, 70, 0.18);
+  }
+  .uc-card:hover::before { transform: scaleX(1); }
+  .uc-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: var(--teal-soft);
+    color: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+  .uc-card h4 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--slate);
+    letter-spacing: -0.01em;
+    margin-bottom: 0.7rem;
+    line-height: 1.2;
+  }
+  .uc-card p {
+    font-size: 0.9rem;
+    color: var(--slate-light);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+  .uc-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.75rem;
+    background: var(--bg-warm);
+    color: var(--slate);
+    border-radius: 100px;
+  }
+  .uc-tag + .uc-tag { margin-left: 0.4rem; }
+  .uc-tag.tag-cloud { background: rgba(60, 180, 160, 0.12); color: var(--teal); }
+  .uc-tag.tag-qr { background: rgba(36, 55, 70, 0.06); color: var(--slate); }
+  .uc-tag.tag-tts { background: rgba(95, 201, 184, 0.15); color: #2e9683; }
+  .uc-tag.tag-suite { background: rgba(36, 55, 70, 0.06); color: var(--slate); }
+  .uc-tag.tag-file { background: rgba(60, 180, 160, 0.12); color: var(--teal); }
+
+  /* === SECURITY === */
+  .security { background: var(--bg-warm); color: var(--slate); position: relative; overflow: hidden; }
+  .security::before {
+    content: '';
+    position: absolute;
+    top: -10%; left: -10%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(60, 180, 160, 0.08) 0%, transparent 60%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .security::after {
+    content: '';
+    position: absolute;
+    bottom: -10%; right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(60, 180, 160, 0.06) 0%, transparent 60%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .security-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+    align-items: end;
+    position: relative;
+    z-index: 2;
+  }
+  .security-header .eyebrow { color: var(--teal); }
+  .security-header .eyebrow::before { background: var(--teal); }
+  .security-header .section-title { color: var(--slate); }
+  .security-header .section-title em { color: var(--teal); }
+  .security-header .section-sub { color: var(--slate-light); margin: 0; }
+  .security-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    position: relative;
+    z-index: 2;
+  }
+  .sec-card {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 16px -8px rgba(36, 55, 70, 0.08);
+  }
+  .sec-card:hover {
+    border-color: var(--teal);
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px -16px rgba(36, 55, 70, 0.18);
+  }
+  .sec-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: var(--teal-soft);
+    color: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+  .sec-card h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--slate);
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+  }
+  .sec-card p {
+    font-size: 0.88rem;
+    color: var(--slate-light);
+    line-height: 1.6;
+  }
+  .sec-card p strong { color: var(--slate); font-weight: 600; }
+  .sec-tags {
+    margin-top: 1.25rem;
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .sec-tag {
+    font-size: 0.68rem;
+    color: var(--teal);
+    background: var(--teal-soft);
+    padding: 0.3rem 0.7rem;
+    border-radius: 100px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  /* === REFERENCES === */
+  .references { background: var(--bg-warm); padding: 7rem 2.5rem; }
+  .references-header { text-align: center; max-width: 720px; margin: 0 auto 4rem; }
+  .references-header .eyebrow { justify-content: center; }
+  .references-header .section-sub { margin: 1.5rem auto 0; }
+  .references-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .reference-card {
+    background: var(--white);
+    border: 1px solid rgba(36, 55, 70, 0.06);
+    border-radius: 16px;
+    padding: 2rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+    transition: all 0.3s ease;
+  }
+  .reference-card:hover {
+    border-color: rgba(60, 180, 160, 0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(36, 55, 70, 0.06);
+  }
+  .reference-card img {
+    max-width: 100%;
+    max-height: 110px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: grayscale(100%);
+    opacity: 0.75;
+    transition: all 0.3s ease;
+  }
+  .reference-card:hover img {
+    filter: grayscale(0%);
+    opacity: 1;
+  }
+
+  /* === FAQ === */
+  .faq { background: var(--bg); }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--gray-200);
+    transition: all 0.3s;
+  }
+  .faq-item:first-child { border-top: 1px solid var(--gray-200); }
+  .faq-question {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 1.5rem 0;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    font-family: var(--sans);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--slate);
+    letter-spacing: -0.01em;
+    transition: color 0.3s;
+  }
+  .faq-question:hover { color: var(--teal); }
+  .faq-toggle {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--bg-warm);
+    color: var(--slate);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+  .faq-item.open .faq-toggle {
+    background: var(--teal);
+    color: var(--white);
+    transform: rotate(45deg);
+  }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .faq-item.open .faq-answer { max-height: 400px; }
+  .faq-answer-inner {
+    padding: 0 0 1.5rem 0;
+    color: var(--slate-light);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  .faq-answer-inner strong { color: var(--slate); font-weight: 600; }
+
+  /* === CTA STRIP === */
+  .cta-strip {
+    background: var(--slate);
+    color: var(--white);
+    padding: 5rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-strip::before {
+    content: '';
+    position: absolute;
+    top: -30%; right: -10%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(60, 180, 160, 0.18) 0%, transparent 60%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .cta-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .cta-content h3 {
+    font-family: var(--sans);
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin-bottom: 1rem;
+    color: var(--white);
+  }
+  .cta-content h3 em { font-family: var(--serif); font-style: italic; color: var(--teal-light); font-weight: 400; }
+  .cta-content p {
+    color: rgba(255,255,255,0.72);
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+  .cta-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  .cta-actions .btn-primary {
+    background: var(--teal);
+    color: var(--white);
+    justify-content: center;
+  }
+  .cta-actions .btn-primary:hover { background: var(--teal-light); }
+  .cta-actions .btn-ghost {
+    background: transparent;
+    color: var(--white);
+    border-color: rgba(255,255,255,0.25);
+    justify-content: center;
+  }
+  .cta-actions .btn-ghost:hover {
+    border-color: var(--white);
+    background: var(--white);
+    color: var(--slate);
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 968px) {
+    nav { padding: 1rem 1.25rem; gap: 0.75rem; }
+    .nav-links { gap: 0.75rem; }
+    .nav-links li:not(:last-child):not(.nav-lang) { display: none; }
+    .nav-lang { font-size: 0.78rem; gap: 0.35rem; }
+    .nav-cta { padding: 0.55rem 1rem; font-size: 0.85rem; white-space: nowrap; }
+    section { padding: 4.5rem 1.25rem; }
+    .hero { padding: 6rem 1.25rem 3rem; }
+    .hero-container { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-visual { max-width: 420px; margin: 0 auto; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .visual-card { min-height: 120px; padding: 1rem; }
+    .vc-value { font-size: 1.3rem; }
+    .expertise-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .products-header { grid-template-columns: 1fr; gap: 1.5rem; }
+    .product-tabs { display: none; }
+    .product-tabs-mobile { display: block; margin-bottom: 2rem; }
+    .product-tab { margin-right: 1.5rem; padding: 1rem 0; }
+    .product-tab-name { font-size: 0.92rem; }
+    .product-panel { grid-template-columns: 1fr; gap: 1.5rem; }
+    .panel-content { padding: 2rem; }
+    .panel-content h3 { font-size: 1.6rem; }
+    .panel-tagline { font-size: 1.15rem; }
+    .panel-visual { min-height: auto; }
+    .panel-image { min-height: 240px; height: 280px; }
+    .visual-content { padding: 1.5rem; }
+    .visual-quote { font-size: 1.15rem; }
+    .visual-product-num { font-size: 2.4rem; }
+    .v-stat-value { font-size: 1.2rem; }
+    .cloud-prop-visual { padding: 1rem; }
+    .cloud-prop-card { padding: 1rem 1.1rem; }
+    .cloud-prop-card h4 { font-size: 1rem; }
+    .cloud-prop-list li { font-size: 0.78rem; }
+    .cap-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .capabilities { padding: 2rem; }
+    .cap-icons { grid-template-columns: repeat(2, 1fr); }
+    .inclusion-grid { grid-template-columns: 1fr; min-height: auto; }
+    .inclusion-image { height: 280px; }
+    .inclusion-image::after { background: linear-gradient(180deg, rgba(36, 55, 70, 0) 60%, rgba(36, 55, 70, 0.95) 100%); }
+    .inclusion-content { padding: 3rem 1.5rem; }
+    .inclusion-pillars { grid-template-columns: 1fr; gap: 1rem; }
+    .about-grid { gap: 2.5rem; }
+    .references { padding: 4.5rem 1.25rem; }
+    .references-header { margin-bottom: 2.5rem; }
+    .references-grid { gap: 1rem; }
+    .reference-card { padding: 1.5rem 1.25rem; min-height: 120px; }
+    .reference-card img { max-height: 80px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .contact-form { padding: 2rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    /* New sections */
+    .metrics-grid { grid-template-columns: 1fr 1fr; }
+    .metric-cell { border-right: none; border-bottom: 1px solid var(--gray-100); }
+    .metric-cell:nth-child(2n) { border-right: none; }
+    .metric-cell:nth-child(odd) { border-right: 1px solid var(--gray-100); }
+    .metric-cell:nth-last-child(-n+2) { border-bottom: none; }
+    .uc-grid { grid-template-columns: 1fr; }
+    .security-header { grid-template-columns: 1fr; gap: 1.5rem; }
+    .security-grid { grid-template-columns: 1fr; }
+    .faq-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .cta-content { grid-template-columns: 1fr; gap: 2rem; }
+    .cta-actions { flex-direction: row; flex-wrap: wrap; }
+    .cta-actions a { flex: 1; min-width: 140px; }
+  }
+
+  @media (max-width: 600px) {
+    .metrics-grid { grid-template-columns: 1fr; }
+    .metric-cell { border-right: none !important; border-bottom: 1px solid var(--gray-100); }
+    .metric-cell:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-container">
+    <a href="#" class="logo" aria-label="Hatkopay">
+      <img class="logo-img" src="../assets/logos/logo.svg" alt="Hatkopay" onerror="this.onerror=null; this.src='../assets/logos/logo.png';">
+    </a>
+    <ul class="nav-links">
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#products">Solutions</a></li>
+      <li><a href="#usecases">Use Cases</a></li>
+      <li class="nav-lang"><a href="../tr/index.html" aria-label="Türkçe">TR</a><span>|</span><a href="#" class="active" aria-current="page">EN</a></li>
+      <li><a href="#contact" class="nav-cta">Request Demo</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-container">
+    <div class="hero-text">
+      <div class="hero-tag">ATM Software · Innovative Solutions</div>
+      <h1>End-to-end software for <em>every layer</em> of the modern ATM.</h1>
+      <p>From terminal management to cloud infrastructure, from cardless QR access to multilingual voice guidance and secure file distribution — five integrated software products that transform how financial institutions operate their ATM networks.</p>
+      <div class="hero-buttons">
+        <a href="#products" class="btn-primary">
+          Explore ATM Solutions
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#contact" class="btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <!-- 1. ATM Suite -->
+      <div class="visual-card visual-card-1">
+        <div class="vc-label">ATM Suite</div>
+        <div class="vc-value">Complete</div>
+        <div class="vc-sub" style="font-size: 0.7rem;">Fleet management platform</div>
+        <div class="vc-tags">
+          <span class="vc-tag">NDC/YDC</span>
+          <span class="vc-tag">All ATMs</span>
+          <span class="vc-tag">Maker-Checker</span>
+          <span class="vc-tag accent">Live Map</span>
+        </div>
+      </div>
+
+      <!-- 2. ATM Cloud (dark) -->
+      <div class="visual-card visual-card-3">
+        <div class="vc-label">ATM Cloud</div>
+        <div class="vc-value">Share &amp; Earn</div>
+        <div class="vc-sub" style="font-size: 0.7rem;">Commission revenue from shared ATMs</div>
+        <div style="display: flex; gap: 0; margin-top: 0.55rem; align-items: center;">
+          <span title="Banks" style="width: 22px; height: 22px; border-radius: 50%; background: rgba(60, 180, 160, 0.3); border: 1.5px solid #1a2735; display: inline-flex; align-items: center; justify-content: center; color: #5fc9b8;">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></svg>
+          </span>
+          <span title="Mobile operators" style="width: 22px; height: 22px; border-radius: 50%; background: rgba(60, 180, 160, 0.25); border: 1.5px solid #1a2735; display: inline-flex; align-items: center; justify-content: center; color: #5fc9b8; margin-left: -7px;">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+          </span>
+          <span title="Microfinance &amp; cooperatives" style="width: 22px; height: 22px; border-radius: 50%; background: rgba(60, 180, 160, 0.18); border: 1.5px solid #1a2735; display: inline-flex; align-items: center; justify-content: center; color: #5fc9b8; margin-left: -7px;">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M15 21v-2a4 4 0 0 1 4-4h.5"/></svg>
+          </span>
+          <span title="Government &amp; public sector" style="width: 22px; height: 22px; border-radius: 50%; background: rgba(60, 180, 160, 0.12); border: 1.5px solid #1a2735; display: inline-flex; align-items: center; justify-content: center; color: #5fc9b8; margin-left: -7px;">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22h18M5 22V11l7-5 7 5v11M9 22v-7h6v7"/></svg>
+          </span>
+          <span style="font-size: 0.6rem; color: rgba(255,255,255,0.5); margin-left: 0.5rem; line-height: 1.2;">Banks · Telcos<br>Microfinance · Gov</span>
+        </div>
+      </div>
+
+      <!-- 3. QRCode Engine (dark) -->
+      <div class="visual-card visual-card-4">
+        <div class="vc-label">ATM QRCode Engine</div>
+        <div class="vc-value">Cardless</div>
+        <div class="vc-sub" style="font-size: 0.7rem;">Secure ATM access via mobile app</div>
+        <div class="vc-tags">
+          <span class="vc-tag">No Card</span>
+          <span class="vc-tag">Mobile</span>
+          <span class="vc-tag accent">Verified</span>
+        </div>
+      </div>
+
+      <!-- 4. TTS Engine -->
+      <div class="visual-card visual-card-5">
+        <div class="vc-label">ATM TTS Engine</div>
+        <div class="vc-value">Human Voice</div>
+        <div class="vc-sub" style="font-size: 0.7rem;">AI-based human-like voices replaced legacy robotic ATM voices</div>
+        <div class="vc-tags">
+          <span class="vc-tag">20+ Langs</span>
+          <span class="vc-tag">Neural AI</span>
+          <span class="vc-tag accent">Global</span>
+        </div>
+      </div>
+
+      <!-- 5. File Distribution -->
+      <div class="visual-card visual-card-6">
+        <div class="vc-label">ATM File Distribution</div>
+        <div class="vc-value">Remote Ops</div>
+        <div class="vc-sub" style="font-size: 0.7rem;">Packages · Jobs · E-Journals · Remote Reboot · Password &amp; System Mgmt</div>
+        <div class="vc-tags">
+          <span class="vc-tag">Schedule</span>
+          <span class="vc-tag">FTP-like</span>
+          <span class="vc-tag accent">Encrypted</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="marquee">
+    <span>NDC/YDC Protocol</span>
+    <span>MC &amp; VISA EMV Acquiring Certification Ready</span>
+    <span>Custom Local Processor Integration</span>
+    <span>API Authorization and Authentication</span>
+    <span>TLS Over NDC Messages</span>
+    <span>Encrypted at Rest</span>
+    <span>Zero Cleartext Data</span>
+    <span>Maker-Checker Framework</span>
+    <span>ADA &amp; EAA Compliant</span>
+    <span>Multi-Tenant Architecture</span>
+    <span>NDC/YDC Protocol</span>
+    <span>MC &amp; VISA EMV Acquiring Certification Ready</span>
+    <span>Custom Local Processor Integration</span>
+    <span>API Authorization and Authentication</span>
+    <span>TLS Over NDC Messages</span>
+    <span>Encrypted at Rest</span>
+    <span>Zero Cleartext Data</span>
+    <span>Maker-Checker Framework</span>
+    <span>ADA &amp; EAA Compliant</span>
+    <span>Multi-Tenant Architecture</span>
+  </div>
+</div>
+
+<!-- EXPERTISE -->
+<section class="expertise" id="expertise">
+  <div class="container">
+    <div style="max-width: 760px; margin-bottom: 4rem;">
+      <div class="eyebrow">Our Expertise</div>
+      <h2 class="section-title">ATM software, <em>our single focus</em>.</h2>
+      <p class="section-sub">
+        We focus on every layer of the ATM ecosystem — from remote ATM PC management to cloud infrastructure, from cardless QR transactions to accessible voice guidance, from ATM sharing to fleet-wide file distribution — building deep, vendor-agnostic expertise.
+      </p>
+    </div>
+
+    <div class="expertise-grid">
+      <div class="expertise-card">
+        <div class="num">01 / TERMINAL</div>
+        <h4>ATM-Side Agents</h4>
+        <p>Lightweight agents running on the ATM PC: QR Agent for cardless transactions, File Distribution Agent for remote file sync, and TTS Engine for voice-guided accessibility.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="num">02 / SERVER</div>
+        <h4>Server &amp; Switching</h4>
+        <p>NDC switch, instant notification service, server-side QR engine, and the file distribution service — orchestrating every transaction and message across the fleet.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="num">03 / CLOUD</div>
+        <h4>Multi-Tenant Cloud</h4>
+        <p>Multi-tenant architecture with per-tenant commission dashboards, transaction reporting, and a self-service test environment that streamlines tenant onboarding.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="num">04 / SECURITY</div>
+        <h4>Defense-in-Depth</h4>
+        <p>Every byte leaving the network is encrypted in transit, sensitive data is masked in logs, and persisted at rest under encryption — security applied at every layer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS / NUMBERS -->
+<section class="metrics">
+  <div class="container">
+    <div class="metrics-header">
+      <div class="eyebrow" style="justify-content: center; display: inline-flex;">By the Numbers</div>
+      <h2 class="section-title">Built for <em>scale and impact</em>.</h2>
+      <p class="section-sub">Five integrated software products, decades of accumulated banking expertise, and engineering depth measured in production deployments — not slideware.</p>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-cell">
+        <div class="metric-num">5</div>
+        <div class="metric-label"><strong>Integrated Products</strong><br>ATM Suite · ATM Cloud · ATM QRCode Engine · ATM TTS Engine · ATM File Distribution</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-num">20<em>+</em></div>
+        <div class="metric-label"><strong>Languages</strong><br>Neural AI voice support</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-num">24<em>h</em></div>
+        <div class="metric-label"><strong>Tenant Activation</strong><br>From sign-off to live BIN</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-num">2<em>wk</em></div>
+        <div class="metric-label"><strong>To Live PoC</strong><br>Real ATM hardware demo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS — TAB SHOWCASE -->
+<section class="products" id="products">
+  <div class="container">
+    <div class="products-header">
+      <div>
+        <div class="eyebrow">ATM Software Products</div>
+        <h2 class="section-title">Five integrated products, <em>one ATM ecosystem</em>.</h2>
+      </div>
+      <p class="section-sub">
+        Each product strengthens a different layer of your ATM operations. Together, they form a single software platform that runs your entire fleet — end-to-end.
+      </p>
+    </div>
+
+    <!-- Tab navigation -->
+    <div class="product-tabs-mobile">
+      <button class="product-tabs-mobile-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <span class="ptm-num">01</span>
+        <span class="ptm-name">ATM Suite</span>
+        <svg class="ptm-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="product-tabs-mobile-menu" role="listbox">
+        <button class="ptm-option active" data-tab="0" role="option">
+          <span class="ptm-num">01</span>
+          <span class="ptm-name">ATM Suite</span>
+        </button>
+        <button class="ptm-option" data-tab="1" role="option">
+          <span class="ptm-num">02</span>
+          <span class="ptm-name">ATM Cloud</span>
+        </button>
+        <button class="ptm-option" data-tab="2" role="option">
+          <span class="ptm-num">03</span>
+          <span class="ptm-name">ATM QRCode Engine</span>
+        </button>
+        <button class="ptm-option" data-tab="3" role="option">
+          <span class="ptm-num">04</span>
+          <span class="ptm-name">ATM TTS Engine</span>
+        </button>
+        <button class="ptm-option" data-tab="4" role="option">
+          <span class="ptm-num">05</span>
+          <span class="ptm-name">ATM File Distribution</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="product-tabs" role="tablist">
+      <button class="product-tab active" data-tab="0">
+        <span class="product-tab-num">01</span>
+        <span class="product-tab-name">ATM Suite</span>
+      </button>
+      <button class="product-tab" data-tab="1">
+        <span class="product-tab-num">02</span>
+        <span class="product-tab-name">ATM Cloud</span>
+      </button>
+      <button class="product-tab" data-tab="2">
+        <span class="product-tab-num">03</span>
+        <span class="product-tab-name">ATM QRCode Engine</span>
+      </button>
+      <button class="product-tab" data-tab="3">
+        <span class="product-tab-num">04</span>
+        <span class="product-tab-name">ATM TTS Engine</span>
+      </button>
+      <button class="product-tab" data-tab="4">
+        <span class="product-tab-num">05</span>
+        <span class="product-tab-name">ATM File Distribution</span>
+      </button>
+    </div>
+
+    <!-- Product panels -->
+    <div class="product-panels">
+
+      <!-- 1. ATM Suite -->
+      <div class="product-panel active" data-panel="0">
+        <div class="panel-content">
+          <div class="panel-tagline">The backbone of ATM fleet management</div>
+          <h3>Hatko ATM Suite</h3>
+          <p class="panel-desc">
+            A <strong>complete ATM management platform</strong> that runs your fleet over NDC protocol via TCP/IP. ATM Server, a <strong>responsive BackOffice for 24/7 monitoring</strong>, real-time map dashboards, instant color-coded notifications by screen and email, and CIT route planning — unified into a single integrated stack for fleet operators.
+          </p>
+          <ul class="panel-features">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Live map dashboard</strong> — every ATM color-coded by cash level, hardware fault, and network status, so operators spot problems at a glance across the fleet</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Instant color-coded notifications</strong> — cash level changes, device failures, and ATM status events appear in real time on the BackOffice and are emailed to the responsible staff the moment they occur</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Responsive BackOffice — monitor 24/7</strong> — the BackOffice application adapts to any screen, so the ATM operations team can monitor and respond from desktop, tablet, or phone, around the clock</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>CIT route planning &amp; alerts</strong> — plan optimal cash-replenishment routes for CIT trucks and push real-time notifications when routes change or thresholds trigger</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Maker-Checker framework</strong> — every sensitive change requires dual-user approval before activation</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Full NDC/YDC protocol support</strong> over TCP/IP, with TLS-encrypted ATM messaging</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Vendor-agnostic compatibility</strong> — runs across all major ATM hardware brands</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Transaction-level reporting with full journals</strong> — drill into any transaction's journal data and see exactly which cassette dispensed how many notes, or how many notes of each denomination were deposited; complete with audit trails, dashboards, and full filtering</span>
+            </li>
+          </ul>
+          <div class="panel-meta">
+            <span class="panel-meta-tag">Live Map</span>
+            <span class="panel-meta-tag">Instant Alerts</span>
+            <span class="panel-meta-tag">Responsive 24/7</span>
+            <span class="panel-meta-tag">CIT Routing</span>
+            <span class="panel-meta-tag">Maker-Checker</span>
+            <span class="panel-meta-tag">NDC/YDC</span>
+            <span class="panel-meta-tag">All ATM Brands</span>
+            <span class="panel-meta-tag">Journal-Level Reports</span>
+          </div>
+        </div>
+        <div class="panel-visual">
+          <div class="panel-image is-diagram">
+            <img src="../assets/products/atm-suite.jpg" alt="Hatko ATM Suite" onerror="this.classList.add('has-error')">
+            <div class="panel-image-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <div class="ph-title">Add product image</div>
+              <div class="ph-filename">assets/products/atm-suite.jpg</div>
+            </div>
+          </div>
+          <div class="visual-header">
+            <div class="visual-product-num">01</div>
+            <div class="visual-status">Production Ready</div>
+          </div>
+          <div class="visual-content">
+            <div class="visual-quote">Monitor your entire ATM fleet on a live map and route every CIT truck from a single console.</div>
+            <div class="visual-stats">
+              <div>
+                <div class="v-stat-label">Protocol</div>
+                <div class="v-stat-value">NDC</div>
+              </div>
+              <div>
+                <div class="v-stat-label">View</div>
+                <div class="v-stat-value">Live Map</div>
+              </div>
+              <div>
+                <div class="v-stat-label">Logistics</div>
+                <div class="v-stat-value">CIT</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Cloud Services -->
+      <div class="product-panel" data-panel="1">
+        <div class="panel-content">
+          <div class="panel-tagline">Share your ATMs. Earn commissions. Expand financial access.</div>
+          <h3>Hatko ATM Cloud Services</h3>
+          <p class="panel-desc">
+            A <strong>cloud-native multi-tenant platform</strong> that turns existing ATMs into a shared revenue engine. Host institutions <strong>monetize their fleet through commission income</strong>, while a wide range of tenants — <strong>banks, mobile operators, microfinance institutions, cooperatives, and even governments</strong> — gain instant access without owning a single ATM. The result: <strong>fairer ATM placement, broader cash access for both banked and unbanked populations</strong>, and entirely new revenue streams across the network.
+          </p>
+          <ul class="panel-features">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Self-service tenant onboarding — live in 24 hours</strong> — prospective tenants connect their core-banking APIs and run the full test suite directly from the BackOffice; once every test case passes, their customers begin transacting on every ATM in the network within 24 hours</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Commission-based revenue model</strong> — host institutions earn for every transaction tenants run on their ATMs</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Per-tenant commission reports</strong> — every tenant sees a real-time breakdown of transactions, fees, and earned commission, with full filtering for finance and reconciliation teams</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>White-label ATM experience for every tenant</strong> — when a tenant's customer steps up to any shared ATM, they see <em>their own institution's branding and a transaction menu tailored to that tenant</em> — making every shared terminal feel like the tenant's own</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Beyond banks</strong> — onboard mobile operators, microfinance institutions, and cooperatives that distribute or collect cash for their members</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Government as a tenant</strong> — public agencies can integrate a QR feature into their own apps to enable salary disbursements, social aid, and tax payments at any ATM</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Cardless QR for everyone</strong> — serve both banked and unbanked populations through QR-based withdrawals, no plastic card required</span>
+            </li>
+          </ul>
+          <div class="panel-meta">
+            <span class="panel-meta-tag">24h Onboarding</span>
+            <span class="panel-meta-tag">Self-Service Testing</span>
+            <span class="panel-meta-tag">Commission Reports</span>
+            <span class="panel-meta-tag">White-Label UX</span>
+            <span class="panel-meta-tag">Banks · Telcos</span>
+            <span class="panel-meta-tag">Microfinance · Cooperatives</span>
+            <span class="panel-meta-tag">Government QR</span>
+            <span class="panel-meta-tag">Banked &amp; Unbanked</span>
+          </div>
+        </div>
+        <div class="panel-visual cloud-prop-visual">
+          <div class="visual-header">
+            <div class="visual-product-num">02</div>
+            <div class="visual-status">Cloud-Native</div>
+          </div>
+          <div class="cloud-prop-cards">
+            <div class="cloud-prop-card">
+              <div class="cloud-prop-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></svg>
+              </div>
+              <div class="cloud-prop-tag">For Host Banks</div>
+              <h4>Turn your ATM fleet into a <em>revenue stream</em>.</h4>
+              <ul class="cloud-prop-list">
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Transaction fees</strong> from every tenant transaction</span>
+                </li>
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Higher utilization</strong> — more transactions on existing hardware</span>
+                </li>
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Brand reach</strong> across the wider network</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="cloud-prop-card dark">
+              <div class="cloud-prop-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </div>
+              <div class="cloud-prop-tag">For Tenant Institutions</div>
+              <h4>Instant ATM presence, <em>zero capex</em>.</h4>
+              <ul class="cloud-prop-list">
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>No hardware costs</strong> </span>
+                </li>
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>No CIT operations</strong> — host bank handles cash logistics</span>
+                </li>
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>24-hour activation</strong> — from API integration to live BIN</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. QRCode Engine -->
+      <div class="product-panel" data-panel="2">
+        <div class="panel-content">
+          <div class="panel-tagline">Cardless ATM access — securely, from a mobile app.</div>
+          <h3>HatkoPay ATM QRCode Engine</h3>
+          <p class="panel-desc">
+            HatkoPay ATM QRCode Engine lets customers <strong>perform any ATM transaction directly from their mobile app — without inserting a card</strong>. The user simply scans a QR code at the ATM, and the entire authentication flow happens through their phone. Behind the scenes, <strong>two distinct QR flows</strong> and a <strong>host-side validation layer</strong> ensure every transaction is authorized only after our engine verifies it end to end — making the experience as fast as a tap, and as safe as a vault.
+          </p>
+          <ul class="panel-features">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Cardless mobile access</strong> — customers withdraw, deposit, and transact at any ATM directly from their bank's mobile app, no plastic card required</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Transaction-Based dynamic QR</strong> — a unique, single-use QR code is generated in real time for each transaction event</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Terminal-Based refreshing QR</strong> — a dynamic QR is displayed on the ATM idle screen and rotates at configurable intervals</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Host-side security validation</strong> — when the QR payload reaches the host from the mobile app, our engine validates it end to end before authorizing the transaction</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Vendor-agnostic integration</strong> — works with all major ATM hardware &amp; software platforms</span>
+            </li>
+          </ul>
+          <div class="panel-meta">
+            <span class="panel-meta-tag">Cardless</span>
+            <span class="panel-meta-tag">Mobile App</span>
+            <span class="panel-meta-tag">Transaction-Based</span>
+            <span class="panel-meta-tag">Terminal-Based</span>
+            <span class="panel-meta-tag">Host-side Verified</span>
+            <span class="panel-meta-tag">Vendor-agnostic</span>
+          </div>
+        </div>
+        <div class="panel-visual">
+          <div class="panel-image">
+            <img src="../assets/products/qrcode-engine.png" alt="HatkoPay QRCode Engine" onerror="this.classList.add('has-error')">
+            <div class="panel-image-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <div class="ph-title">Add product image</div>
+              <div class="ph-filename">assets/products/qr-engine.jpg</div>
+            </div>
+          </div>
+          <div class="visual-header">
+            <div class="visual-product-num">03</div>
+            <div class="visual-status">Bank-Grade Security</div>
+          </div>
+          <div class="visual-content">
+            <div class="visual-quote">No card. Just your phone. Every ATM transaction, securely from a mobile app.</div>
+            <div class="visual-stats">
+              <div>
+                <div class="v-stat-label">Access</div>
+                <div class="v-stat-value">Mobile</div>
+              </div>
+              <div>
+                <div class="v-stat-label">Card</div>
+                <div class="v-stat-value">None</div>
+              </div>
+              <div>
+                <div class="v-stat-label">Verified</div>
+                <div class="v-stat-value">Host-side</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. TTS Engine -->
+      <div class="product-panel" data-panel="3">
+        <div class="panel-content">
+          <div class="panel-tagline">Replacing robotic ATM voices with welcoming AI in every language.</div>
+          <h3>HatkoPay ATM TTS Engine</h3>
+          <p class="panel-desc">
+            HatkoPay ATM TTS Engine <strong>replaces the cold, robotic operating-system voices</strong> traditionally used in ATMs with <strong>warm, natural, AI-generated speech</strong>. We've also taken the typically <strong>single-language TTS layer of legacy ATMs and turned it into a fully multilingual one</strong> — so a single ATM can guide customers in their own language. The result: a far more <strong>accessible voice interface for visually impaired customers</strong>, and — for international banks — a <strong>single piece of software that brings voice guidance to every ATM in every market</strong>.
+          </p>
+          <ul class="panel-features">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>AI replaces robotic voices</strong> — natural, welcoming Neural AI speech instead of the cold, mechanical OS voices ATMs have used for decades</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Single-language TTS, now multilingual</strong> — we transformed the legacy single-locale ATM voice layer into a 20+ language engine that switches seamlessly per user</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Truly accessible for visually impaired customers</strong> — AI-driven prompts are clearer, more conversational, and easier to follow than synthetic OS speech</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>One software for every ATM, in every country</strong> — international banks can roll out voice guidance across their entire global fleet from a single unified platform</span>
+            </li>
+          </ul>
+          <div class="panel-meta">
+            <span class="panel-meta-tag">AI-Powered Voice</span>
+            <span class="panel-meta-tag">No More Robotic</span>
+            <span class="panel-meta-tag">20+ Languages</span>
+            <span class="panel-meta-tag">Global Fleet</span>
+            <span class="panel-meta-tag">ADA · EAA</span>
+          </div>
+        </div>
+        <div class="panel-visual">
+          <div class="panel-image">
+            <img src="../assets/products/tts-engine.jpg" alt="HatkoPay TTS Engine" onerror="this.classList.add('has-error')">
+            <div class="panel-image-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <div class="ph-title">Add product image</div>
+              <div class="ph-filename">assets/products/tts-engine.jpg</div>
+            </div>
+          </div>
+          <div class="visual-header">
+            <div class="visual-product-num">04</div>
+            <div class="visual-status">Neural AI</div>
+          </div>
+          <div class="visual-content">
+            <div class="visual-quote">From robotic to welcoming. One voice engine for every ATM, every language.</div>
+            <div class="visual-stats">
+              <div>
+                <div class="v-stat-label">Voice</div>
+                <div class="v-stat-value">AI</div>
+              </div>
+              <div>
+                <div class="v-stat-label">Languages</div>
+                <div class="v-stat-value">20+</div>
+              </div>
+              <div>
+                <div class="v-stat-label">Fleet</div>
+                <div class="v-stat-value">Global</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. File Distribution -->
+      <div class="product-panel" data-panel="4">
+        <div class="panel-content">
+          <div class="panel-tagline">A complete remote operations platform for your ATM fleet.</div>
+          <h3>HatkoPay ATM File Distribution</h3>
+          <p class="panel-desc">
+            Far more than a file transfer tool — HatkoPay ATM File Distribution is a <strong>full remote operations platform for your ATM fleet</strong>. Build deployment packages, schedule recurring or customizable jobs, collect E-Journals automatically, reboot ATMs remotely, update Windows and BIOS passwords without dispatching a technician, gather system information at scale, browse files on any terminal in real time, and run instant transfers through an <strong>FTP-like interface</strong> — all over <strong>fully encrypted communication</strong>, end to end.
+          </p>
+          <ul class="panel-features">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Build &amp; deploy packages</strong> — bundle software updates, configurations, and assets into deployment packages ready to push to ATMs</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Customizable job scheduling</strong> — schedule one-off or recurring jobs that execute automatically across the fleet, with parameters tailored per terminal</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Automated E-Journal collection</strong> — pull transaction journals from every ATM at scheduled intervals and archive them centrally</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Remote ATM reboot</strong> — restart any terminal in the fleet from the central console without dispatching a technician</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Remote Windows &amp; BIOS password updates</strong> — rotate OS and BIOS credentials across the fleet centrally, eliminating site visits for routine security hygiene</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Remote system information collection</strong> — pull hardware, OS, and runtime telemetry from every ATM on demand for diagnostics and inventory</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Live file browsing</strong> — view the file system on any ATM in real time, just as if you were sitting at its console</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>FTP-like instant transfer interface</strong> — upload or download files between center and ATM on demand, through a familiar two-pane explorer</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Fully encrypted communication</strong> — every byte between center and ATM travels over end-to-end encrypted channels</span>
+            </li>
+          </ul>
+          <div class="panel-meta">
+            <span class="panel-meta-tag">Deployment Packages</span>
+            <span class="panel-meta-tag">Job Scheduling</span>
+            <span class="panel-meta-tag">Auto E-Journal</span>
+            <span class="panel-meta-tag">Remote Reboot</span>
+            <span class="panel-meta-tag">Password Mgmt</span>
+            <span class="panel-meta-tag">System Info</span>
+            <span class="panel-meta-tag">Live File Browser</span>
+            <span class="panel-meta-tag">FTP-like UI</span>
+            <span class="panel-meta-tag">E2E Encrypted</span>
+          </div>
+        </div>
+        <div class="panel-visual">
+          <div class="panel-image is-diagram">
+            <img src="../assets/products/file-distribution.jpg" alt="HatkoPay ATM File Distribution" onerror="this.classList.add('has-error')">
+            <div class="panel-image-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <div class="ph-title">Add product image</div>
+              <div class="ph-filename">assets/products/file-distribution.jpg</div>
+            </div>
+          </div>
+          <div class="visual-header">
+            <div class="visual-product-num">05</div>
+            <div class="visual-status">Encrypted Transfer</div>
+          </div>
+          <div class="visual-content">
+            <div class="visual-quote">Packages, scheduled jobs, remote reboots, live file browsing — every ATM, fully under control.</div>
+            <div class="visual-stats">
+              <div>
+                <div class="v-stat-label">Ops</div>
+                <div class="v-stat-value">Remote</div>
+              </div>
+              <div>
+                <div class="v-stat-label">Jobs</div>
+                <div class="v-stat-value">Scheduled</div>
+              </div>
+              <div>
+                <div class="v-stat-label">Channel</div>
+                <div class="v-stat-value">Encrypted</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Capabilities -->
+    <div class="capabilities">
+      <div class="cap-grid">
+        <div>
+          <h3>Compliance &amp; Security, <em>down to every byte</em>.</h3>
+          <p><strong>No sensitive data ever travels in cleartext on the network</strong>, and <strong>no sensitive data is ever stored unencrypted in the database</strong>. Every channel is TLS-encrypted, every database field is protected at rest, and sensitive values are masked in logs by default. A built-in <strong>Maker-Checker framework</strong> requires dual approval for every sensitive change, so no single user can act alone. And with <strong>Remote Key Loading (RKL)</strong>, PIN keys are delivered to ATMs securely over the wire — no manual key ceremonies, no on-site visits, no human in the loop.</p>
+        </div>
+        <div class="cap-icons">
+          <div class="cap-item">
+            <div class="cap-circle">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <span>Zero Cleartext<br>on the Wire</span>
+          </div>
+          <div class="cap-item">
+            <div class="cap-circle">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+            </div>
+            <span>Encrypted<br>at Rest</span>
+          </div>
+          <div class="cap-item">
+            <div class="cap-circle">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M14 21v-2a4 4 0 0 1 4-4h.5"/></svg>
+            </div>
+            <span>Maker-Checker<br>Framework</span>
+          </div>
+          <div class="cap-item">
+            <div class="cap-circle">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="15" r="4"/><line x1="10.85" y1="12.15" x2="20" y2="3"/><line x1="18" y1="5" x2="20" y2="7"/><line x1="15" y1="8" x2="17" y2="10"/></svg>
+            </div>
+            <span>Remote Key<br>Loading (RKL)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section class="usecases" id="usecases">
+  <div class="container">
+    <div class="uc-header">
+      <div class="eyebrow" style="justify-content: center; display: inline-flex;">Use Cases</div>
+      <h2 class="section-title">Where Hatkopay solutions <em>create value</em>.</h2>
+      <p class="section-sub">From cardless ATM access to multi-tenant cloud monetization, from compliance automation to mobile-first transactions — six real-world scenarios where our software replaces friction with flow.</p>
+    </div>
+
+    <div class="uc-grid">
+      <!-- Cardless Cash Withdrawal -->
+      <div class="uc-card">
+        <div class="uc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><line x1="14" y1="14" x2="14" y2="21"/><line x1="18" y1="14" x2="18" y2="18"/><line x1="21" y1="14" x2="21" y2="21"/><line x1="14" y1="18" x2="18" y2="18"/></svg>
+        </div>
+        <h4>Cardless Withdrawals &amp; Deposits</h4>
+        <p>Customer initiates a withdrawal or a deposit in their mobile banking app, scans the QR at the ATM, and the transaction completes — no card, no PIN exposure, no skimming risk.</p>
+        <span class="uc-tag tag-qr">ATM QRCode Engine</span>
+      </div>
+
+      <!-- Multi-Tenant Monetization -->
+      <div class="uc-card">
+        <div class="uc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h4>ATM Network Monetization</h4>
+        <p>Host banks earn transaction fees from tenants — banks, microfinance institutions, mobile operators — all sharing one ATM fleet through a single multi-tenant cloud platform.</p>
+        <span class="uc-tag tag-cloud">ATM Cloud</span>
+      </div>
+
+      <!-- Accessibility for Visually Impaired -->
+      <div class="uc-card">
+        <div class="uc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3v4zM3 19a2 2 0 0 0 2 2h1v-6H3v4z"/></svg>
+        </div>
+        <h4>Native-Language Voice Guidance</h4>
+        <p>Visually impaired customers hear ATM instructions in fluent, neural-AI voices across 20+ languages — meeting ADA/EAA mandates while serving underserved local dialects.</p>
+        <span class="uc-tag tag-tts">ATM TTS Engine</span>
+      </div>
+
+      <!-- Remote Cash Reconciliation -->
+      <div class="uc-card">
+        <div class="uc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg>
+        </div>
+        <h4>Remote Cash Reconciliation</h4>
+        <p>Verify cassette balances and trigger CIT routes from the BackOffice without dispatching armored vehicles for routine checks. Cash visits drop to actual need only.</p>
+        <span class="uc-tag tag-suite">ATM Suite</span>
+      </div>
+
+      <!-- E-Journal Compliance -->
+      <div class="uc-card">
+        <div class="uc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <h4>Automated E-Journal Archiving</h4>
+        <p>Every night, e-journal files transfer securely from each ATM to the central server via FTPS — full audit trail, regulatory readiness, and zero manual collection effort.</p>
+        <span class="uc-tag tag-file">ATM File Distribution</span>
+      </div>
+
+      <!-- Bridging Banked & Unbanked -->
+      <div class="uc-card">
+        <div class="uc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="7" r="4"/><circle cx="17" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M15 21v-2a4 4 0 0 1 4-4h.5"/></svg>
+        </div>
+        <h4>Banking the Unbanked</h4>
+        <p>Even institutions that don't issue payment cards can join as tenants on the ATM Cloud platform. Their customers transact at any shared ATM using QR codes or OTPs linked to their mobile money, virtual wallet, or other balance — no card, no PIN, no bank account required. Together, ATM Cloud and ATM QRCode Engine extend financial access to far more people through far fewer ATMs.</p>
+        <span class="uc-tag tag-cloud">ATM Cloud</span>
+        <span class="uc-tag tag-qr">ATM QRCode Engine</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INCLUSION / BUILT FOR EVERYONE -->
+<section class="inclusion">
+  <div class="inclusion-grid">
+    <div class="inclusion-image">
+      <img src="../assets/products/inclusion-banner.jpg" alt="Multi-generational ATM use">
+    </div>
+    <div class="inclusion-content">
+      <div class="eyebrow">Built for Everyone</div>
+      <h2>Banking access, <em>without exclusion</em>.</h2>
+      <p>Our ATM software is designed around a simple belief: <strong>every person deserves easy, dignified access to financial services</strong> — regardless of age, language, ability, or whether they hold a bank account.</p>
+      <p>From <strong>AI-powered voice guidance</strong> for visually impaired customers, to <strong>cardless QR access</strong> for the unbanked, to <strong>multilingual interfaces</strong> for diverse populations — inclusion isn't an add-on. It's the foundation.</p>
+      <div class="inclusion-pillars">
+        <div class="inclusion-pillar">
+          <h4>Accessible</h4>
+          <p>Neural AI voice in 20+ languages for visually impaired customers</p>
+        </div>
+        <div class="inclusion-pillar">
+          <h4>Cardless</h4>
+          <p>QR-based access for both banked and unbanked populations</p>
+        </div>
+        <div class="inclusion-pillar">
+          <h4>Universal</h4>
+          <p>Banks, microfinance, cooperatives, and government — all served</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY ARCHITECTURE -->
+<section class="security">
+  <div class="container">
+    <div class="security-header">
+      <div>
+        <div class="eyebrow">Security Architecture</div>
+        <h2 class="section-title">Bank-grade security, <em>at every layer</em>.</h2>
+      </div>
+      <div>
+        <p class="section-sub">Every transaction, every file transfer, every administrator action is protected by a multi-layered defense — cryptographic signing, end-to-end encryption, and human-in-the-loop approval. Built to meet PCI DSS and the strictest banking regulations.</p>
+      </div>
+    </div>
+
+    <div class="security-grid">
+      <div class="sec-card">
+        <div class="sec-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h4>Data Protection</h4>
+        <p><strong>End-to-end encryption</strong> with TLS 1.2+ over all messaging including NDC. Sensitive data is always encrypted at rest in the database and masked in log files.</p>
+        <div class="sec-tags">
+          <span class="sec-tag">TLS 1.2+</span>
+          <span class="sec-tag">DB Encrypted</span>
+          <span class="sec-tag">Masked Logs</span>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <div class="sec-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h4>Authentication &amp; Access</h4>
+        <p><strong>OTP and role-based access control.</strong> Granular permissions ensure only authorized personnel access the exact level of data and functionality they need.</p>
+        <div class="sec-tags">
+          <span class="sec-tag">OTP</span>
+          <span class="sec-tag">RBAC</span>
+          <span class="sec-tag">Audit Logs</span>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <div class="sec-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M15 21v-2a4 4 0 0 1 4-4h.5"/></svg>
+        </div>
+        <h4>Operational Integrity</h4>
+        <p><strong>Maker-Checker framework</strong> enforces dual control — every sensitive change requires independent verification. Eliminates single-point failures and insider threats.</p>
+        <div class="sec-tags">
+          <span class="sec-tag">4-Eyes Principle</span>
+          <span class="sec-tag">Approval Workflow</span>
+          <span class="sec-tag">Full Audit Trail</span>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <div class="sec-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h4>QR Transaction Security</h4>
+        <p><strong>End-to-end QR validation</strong> with strong cryptographic protections. Replay attacks are structurally impossible — every QR transaction is mathematically verifiable before authorization.</p>
+        <div class="sec-tags">
+          <span class="sec-tag">End-to-End</span>
+          <span class="sec-tag">Replay-Proof</span>
+          <span class="sec-tag">Verified at Host</span>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <div class="sec-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h4>RKL — Remote Key Loading</h4>
+        <p><strong>PIN keys uploaded remotely</strong> to ATMs through a secure module — no physical key ceremonies, no on-site visits. Faster rotation, stronger key hygiene.</p>
+        <div class="sec-tags">
+          <span class="sec-tag">Remote Provisioning</span>
+          <span class="sec-tag">Key Rotation</span>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <div class="sec-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <h4>Compliance &amp; Standards</h4>
+        <p><strong>PCI DSS aligned</strong> with full support for ADA, EAA accessibility laws, EMV transaction standards, and Mastercard/VISA acquiring requirements.</p>
+        <div class="sec-tags">
+          <span class="sec-tag">PCI DSS</span>
+          <span class="sec-tag">EMV</span>
+          <span class="sec-tag">ADA / EAA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-content">
+        <div class="eyebrow">About Us</div>
+        <h2 class="section-title">Single-focus expertise <em>in ATM software</em>.</h2>
+        <p class="about-text">
+          <strong>Hatko Innovative Solutions</strong> is a specialized technology company building ATM software solutions for financial institutions. From our ATM Suite to ATM Cloud, from ATM QRCode Engine to ATM TTS Engine and ATM File Distribution — every product serves one purpose: <strong>making every layer of the ATM ecosystem secure, scalable, and modern</strong>.
+        </p>
+        <p class="about-text">
+          From our headquarters at DijitalPark Teknokent, we deliver <strong>vendor-agnostic ATM software</strong> that addresses the full technical scope of the banking industry — from NDC/YDC protocol to EMV certification, from Mastercard/VISA acquiring to ADA/EAA accessibility standards.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section class="references" id="references">
+  <div class="container">
+    <div class="references-header">
+      <div class="eyebrow">Our References</div>
+      <h2 class="section-title">Trusted by <em>leading institutions</em>.</h2>
+      <p class="section-sub">Leading financial institutions and technology companies in Türkiye rely on Hatkopay solutions.</p>
+    </div>
+    <div class="references-grid">
+      <div class="reference-card">
+        <img src="../assets/references/alternatifbank.png" alt="Alternatif Bank" loading="lazy">
+      </div>
+      <div class="reference-card">
+        <img src="../assets/references/asis.png" alt="ASİS Elektronik" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <div class="faq-grid">
+      <div>
+        <div class="eyebrow">Frequently Asked</div>
+        <h2 class="section-title">Things banks <em>ask us first</em>.</h2>
+        <p class="section-sub" style="margin-top: 1.5rem;">Quick answers to the questions we hear most often during early conversations with financial institutions and ATM operations teams.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Does Hatkopay work with our existing ATM hardware?</span>
+            <span class="faq-toggle">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Yes. Our solution is built on the <strong>NDC / YDS protocol</strong> and works seamlessly with any ATM brand that supports NDC — including major manufacturers. We support both <strong>Banknote Acceptor (BNA)</strong> and <strong>Cash Recycling</strong> ATMs out of the box, with no hardware modifications required.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>How long does it take to see a working demo?</span>
+            <span class="faq-toggle">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              A <strong>full-featured PoC on a real ATM</strong> can be set up in <strong>just 2 weeks</strong>. You can test core functionality — including QR transactions, cash withdrawal, and BackOffice management — with zero risk before committing to integration.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>What's the difference between ATM Cloud and ATM Suite?</span>
+            <span class="faq-toggle">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <strong>ATM Suite</strong> is for banks that own and operate their own ATM fleet — full control, dedicated infrastructure, deep integration. <strong>ATM Cloud</strong> turns that infrastructure into a multi-tenant platform where other institutions can join as tenants — sharing your ATM network and paying you per transaction.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Are you PCI DSS compliant?</span>
+            <span class="faq-toggle">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Our software is built fully aligned with <strong>PCI Data Security Standards</strong>. All sensitive data is encrypted at rest, masked in logs, and protected in transit by TLS encryption — including NDC messaging. The Maker-Checker framework enforces separation of duties as required by most banking regulators.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>How does cardless QR access work for unbanked customers?</span>
+            <span class="faq-toggle">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Any institution that issues a mobile app capable of scanning a QR code can be onboarded as a <strong>tenant</strong> on the platform — mobile network operators, microfinance institutions, e-money providers, cooperatives, government agencies, and more. Their customers — many of whom have no traditional bank account — transact at any ATM using QR codes or one-time passwords linked to their <strong>mobile money, virtual wallet, or other balance</strong>. No card, no PIN, no bank account required.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Which languages does the ATM TTS Engine support?</span>
+            <span class="faq-toggle">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              The ATM TTS Engine supports a wide range of <strong>widely used and regional languages</strong> out of the box. For any language you'd like to support, please <strong>get in touch with us</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<section class="cta-strip">
+  <div class="cta-content">
+    <div>
+      <h3>Ready to see <em>Hatkopay</em> on your ATM?</h3>
+      <p>Schedule a live demonstration on real ATM hardware. We'll show you cardless QR transactions, multi-tenant architecture, and the BackOffice dashboard — all running end-to-end.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="#contact" class="btn-primary">
+        Request a Live Demo
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="mailto:info@hatkotek.com" class="btn-ghost">
+        Email Our Team
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="eyebrow" style="color: var(--teal-light);">Contact</div>
+        <h2 class="section-title">Let's transform your <em>ATM fleet</em> together.</h2>
+        <p class="section-sub">
+          Get in touch to request a demo, access technical documentation, or discuss how to integrate our ATM software solutions into your bank's infrastructure.
+        </p>
+
+        <div class="contact-info">
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="label">Türkiye Office</div>
+              <div class="value">DijitalPark Teknokent<br>Kirazlıdere Mah. Eski Ankara Cad.<br>A-1 Blok No: 4 A, İç Kapı No: 19<br>Çekmeköy / İstanbul</div>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="label">Phone</div>
+              <div class="value"><a href="tel:+908502204302">+90 850 220 43 02</a></div>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="label">Email</div>
+              <div class="value"><a href="mailto:info@hatkotek.com">info@hatkotek.com</a></div>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div>
+              <div class="label">Web</div>
+              <div class="value">
+                <a href="https://hatkotek.com" target="_blank">hatkotek.com</a> &nbsp;·&nbsp;
+                <a href="https://hatkopay.com" target="_blank">hatkopay.com</a> 
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactFormEN" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="66d3c882-bb5a-4f33-a977-de0167fc84b5">
+        <input type="hidden" name="subject" value="Hatkopay — New Demo Request">
+        <input type="hidden" name="from_name" value="Hatkopay Website (EN)">
+        <input type="checkbox" name="botcheck" style="display:none">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="name" required placeholder="">
+        </div>
+        <div class="form-group">
+          <label>Bank / Institution</label>
+          <input type="text" name="company" required placeholder="">
+        </div>
+        <div class="form-group">
+          <label>Business Email</label>
+          <input type="email" name="email" required placeholder="">
+        </div>
+        <div class="form-group">
+          <label>Solution of Interest</label>
+          <input type="text" name="solution" placeholder="ATM Suite, ATM Cloud, ATM QRCode Engine, ATM TTS Engine, ATM File Distribution...">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea name="message" rows="3"></textarea>
+        </div>
+        <button class="form-submit" type="submit" id="submitBtnEN">
+          Request Demo →
+        </button>
+        <div id="formStatusEN" class="form-status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img class="footer-logo-img needs-white" src="../assets/logos/logo.svg" alt="Hatkopay" onerror="this.onerror=null; this.src='../assets/logos/logo.png';">
+      <p>End-to-end ATM software solutions for financial institutions worldwide. A product family by Hatko Innovative Solutions Yazılım Danışmanlık Ticaret Ltd. Şti.</p>
+    </div>
+    <div class="footer-col">
+      <h5>ATM Solutions</h5>
+      <ul>
+        <li><a href="#products">ATM Suite</a></li>
+        <li><a href="#products">ATM Cloud</a></li>
+        <li><a href="#products">ATM QRCode Engine</a></li>
+        <li><a href="#products">ATM TTS Engine</a></li>
+        <li><a href="#products">ATM File Distribution</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#usecases">Use Cases</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#contact">Request Demo</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Domains</h5>
+      <ul>
+        <li><a href="https://hatkotek.com" target="_blank">hatkotek.com</a></li>
+        <li><a href="https://hatkopay.com" target="_blank">hatkopay.com</a></li>
+        <li><a href="https://hatkopay.com.tr" target="_blank">hatkopay.com.tr</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Hatkopay · Hatko Innovative Solutions. All rights reserved.</div>
+    <div>Made in Çekmeköy, İstanbul · Türkiye</div>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const h = this.getAttribute('href');
+      if (h === '#') return;
+      const t = document.querySelector(h);
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  // Nav scroll background
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 30) {
+      nav.style.background = 'rgba(250, 251, 252, 0.97)';
+      nav.style.boxShadow = '0 1px 0 rgba(36, 55, 70, 0.06)';
+    } else {
+      nav.style.background = 'rgba(250, 251, 252, 0.85)';
+      nav.style.boxShadow = 'none';
+    }
+  });
+
+  // Product tabs (desktop) + mobile dropdown
+  const tabs = document.querySelectorAll('.product-tab');
+  const panels = document.querySelectorAll('.product-panel');
+  const ptmWrapper = document.querySelector('.product-tabs-mobile');
+  const ptmTrigger = document.querySelector('.product-tabs-mobile-trigger');
+  const ptmOptions = document.querySelectorAll('.ptm-option');
+  const ptmTriggerNum = ptmTrigger ? ptmTrigger.querySelector('.ptm-num') : null;
+  const ptmTriggerName = ptmTrigger ? ptmTrigger.querySelector('.ptm-name') : null;
+
+  function selectProduct(idx) {
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === String(idx)));
+    panels.forEach(p => p.classList.toggle('active', p.dataset.panel === String(idx)));
+    ptmOptions.forEach(o => o.classList.toggle('active', o.dataset.tab === String(idx)));
+    const selected = document.querySelector(`.ptm-option[data-tab="${idx}"]`);
+    if (selected && ptmTriggerNum && ptmTriggerName) {
+      ptmTriggerNum.textContent = selected.querySelector('.ptm-num').textContent;
+      ptmTriggerName.textContent = selected.querySelector('.ptm-name').textContent;
+    }
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => selectProduct(tab.dataset.tab));
+  });
+
+  ptmOptions.forEach(opt => {
+    opt.addEventListener('click', () => {
+      selectProduct(opt.dataset.tab);
+      if (ptmWrapper) ptmWrapper.classList.remove('open');
+      if (ptmTrigger) ptmTrigger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  if (ptmTrigger && ptmWrapper) {
+    ptmTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = ptmWrapper.classList.toggle('open');
+      ptmTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    document.addEventListener('click', (e) => {
+      if (ptmWrapper.classList.contains('open') && !ptmWrapper.contains(e.target)) {
+        ptmWrapper.classList.remove('open');
+        ptmTrigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      // Open this one (if it wasn't already open)
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Metric counter animation on scroll into view
+  const metricCells = document.querySelectorAll('.metric-num');
+  const metricObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !entry.target.dataset.animated) {
+        const numEl = entry.target;
+        const firstChild = numEl.childNodes[0];
+        if (firstChild && firstChild.nodeType === Node.TEXT_NODE) {
+          const targetText = firstChild.textContent.trim();
+          const target = parseInt(targetText, 10);
+          if (!isNaN(target) && target > 0) {
+            numEl.dataset.animated = '1';
+            const startTime = performance.now();
+            const duration = 1400;
+            firstChild.textContent = '0';
+            const tick = (now) => {
+              const elapsed = now - startTime;
+              const progress = Math.min(elapsed / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              firstChild.textContent = Math.floor(target * eased);
+              if (progress < 1) requestAnimationFrame(tick);
+              else firstChild.textContent = target;
+            };
+            requestAnimationFrame(tick);
+          }
+        }
+      }
+    });
+  }, { threshold: 0.4 });
+  metricCells.forEach(el => metricObserver.observe(el));
+
+  // Reveal-on-scroll for cards
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+
+  // Stagger only within each section, not across the whole page
+  document.querySelectorAll('.usecases, .security, .metrics').forEach(section => {
+    const items = section.querySelectorAll('.uc-card, .sec-card, .metric-cell');
+    items.forEach((el, i) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(18px)';
+      el.style.transition = `opacity 0.5s ease ${Math.min(i * 0.04, 0.3)}s, transform 0.5s ease ${Math.min(i * 0.04, 0.3)}s`;
+      revealObserver.observe(el);
+    });
+  });
+
+  // ===== Web3Forms Contact Form =====
+  (function() {
+    var form = document.getElementById('contactFormEN');
+    if (!form) return;
+
+    var submitBtn = document.getElementById('submitBtnEN');
+    var statusBox = document.getElementById('formStatusEN');
+    var originalBtnText = submitBtn.innerHTML;
+
+    function showStatus(type, message) {
+      statusBox.className = 'form-status show ' + type;
+      statusBox.textContent = message;
+    }
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = 'Sending...';
+      statusBox.className = 'form-status';
+      statusBox.textContent = '';
+
+      var formData = new FormData(form);
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData
+      })
+      .then(function(response) { return response.json(); })
+      .then(function(data) {
+        if (data.success) {
+          showStatus('success', 'Your request has been received. Our team will contact you within 24 hours.');
+          form.reset();
+        } else {
+          showStatus('error', 'Something went wrong. Please try again or write directly to info@hatkotek.com.');
+        }
+      })
+      .catch(function() {
+        showStatus('error', 'Connection error. Please try again or write directly to info@hatkotek.com.');
+      })
+      .finally(function() {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
